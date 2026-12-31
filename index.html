@@ -16,13 +16,13 @@
     --paper-2:#e6f0f8;
     --ink:#0b1724;
     --dark:#07121e;
-    --dark-2:#0d1d2e;
-    --cream:#eef5fb;
-    --muted-dark:#9db4c7;
+    --gapless:#189eff;
+    --cream:#07121e;
+    --muted-dark:#0d2f4d;
     --muted-light:#5b7185;
     --blue:#189eff;
     --blue-deep:#0077cc;
-    --line-dark:rgba(238,245,251,.16);
+    --line-dark:rgba(7,18,30,.3);
     --line-light:rgba(11,23,36,.16);
     --pad:clamp(20px,7vw,110px);
     --display:"Bricolage Grotesque",-apple-system,"Helvetica Neue",Arial,sans-serif;
@@ -32,7 +32,7 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0;background:var(--dark);color:var(--ink);
+    margin:0;background:var(--gapless);color:var(--ink);
     font-family:var(--sans);-webkit-font-smoothing:antialiased;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
     overflow-x:hidden;
@@ -47,13 +47,13 @@
     background:transparent;pointer-events:none;
   }
   .progress .fill{
-    height:100%;width:0;background:linear-gradient(90deg,var(--blue-deep),var(--blue));
+    height:100%;width:0;background:linear-gradient(90deg,#004e7d,var(--blue-deep));
     position:relative;
   }
   .progress .head{
     position:absolute;right:-6px;top:50%;width:13px;height:13px;border-radius:50%;
-    background:var(--blue);transform:translateY(-50%);
-    box-shadow:0 0 0 4px rgba(24,158,255,.22);
+    background:#fff;transform:translateY(-50%);
+    box-shadow:0 0 0 3px rgba(7,18,30,.4);
   }
 
   /* ---------- nav ---------- */
@@ -69,9 +69,10 @@
     transition:color .45s ease,background .45s ease;
   }
   nav.on-dark{
-    color:var(--cream);
-    background:linear-gradient(to bottom,rgba(7,18,30,.6),rgba(7,18,30,0));
+    color:var(--ink);
+    background:linear-gradient(to bottom,rgba(24,158,255,.72),rgba(24,158,255,0));
   }
+  nav.on-dark a::after{background:#fff}
   nav a{
     position:relative;text-decoration:none;font-size:15px;font-weight:600;
     padding:8px 2px 12px;min-height:36px;display:inline-flex;align-items:flex-start;
@@ -194,7 +195,8 @@
   }
 
   /* ---------- dark sections ---------- */
-  .dark{background:var(--dark);color:var(--cream)}
+  .dark{background:var(--gapless);color:var(--ink)}
+  .dark .dot{color:#fff}
   .statement{padding:clamp(90px,13vw,170px) var(--pad) clamp(60px,8vw,100px)}
   .statement-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(220px,.8fr);gap:clamp(40px,6vw,100px);align-items:start}
   .statement h2{
@@ -206,63 +208,8 @@
   .stats li{padding:20px 0;border-top:1px solid var(--line-dark)}
   .stats li:last-child{border-bottom:1px solid var(--line-dark)}
   .stats .num{font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:clamp(38px,3.6vw,54px);line-height:1;display:block}
-  .stats .num .arr{color:var(--blue)}
+  .stats .num .arr{color:#fff}
   .stats .lbl{display:block;margin-top:8px;font-size:13.5px;line-height:1.45;color:var(--muted-dark)}
-
-  /* ---------- Gapless mini demo ---------- */
-  .demo{padding:0 var(--pad) clamp(80px,10vw,130px)}
-  .demo-box{
-    border:1px solid var(--line-dark);border-radius:20px;padding:clamp(26px,4vw,48px);
-    background:linear-gradient(140deg,var(--dark-2),#0a2c47 130%);
-  }
-  .demo h2{
-    margin:0;font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-height:1.05;
-    font-size:clamp(30px,3.6vw,48px);
-  }
-  .demo .demo-sub{margin:12px 0 30px;color:var(--muted-dark);font-size:15.5px;line-height:1.55;max-width:36em}
-  .demo-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(16px,3vw,36px);align-items:start}
-  .demo-lbl{
-    font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--muted-dark);display:block;margin-bottom:12px;
-  }
-  .chips{display:flex;flex-wrap:wrap;gap:9px}
-  .chip-btn{
-    border:1px solid var(--line-dark);background:rgba(238,245,251,.04);color:var(--cream);
-    border-radius:999px;padding:11px 17px;min-height:44px;font-size:14.5px;font-weight:600;
-    transition:border-color .2s ease,background .2s ease,color .2s ease;
-  }
-  .chip-btn:hover{border-color:var(--blue)}
-  .chip-btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
-  .demo-arrow{
-    font-family:var(--display);font-size:clamp(30px,3.4vw,46px);font-weight:700;color:var(--blue);
-    line-height:1;padding-top:38px;
-  }
-  .demo-out{margin-top:34px;border-top:1px solid var(--line-dark);padding-top:26px}
-  .demo-route{font-size:16px;font-weight:600;margin:0 0 6px}
-  .demo-route .arr{color:var(--blue)}
-  .demo-carry{margin:0 0 20px;color:var(--muted-dark);font-size:14.5px}
-  .demo-bar-row{display:flex;align-items:center;gap:16px}
-  .demo-bar{flex:1;height:12px;border-radius:99px;background:rgba(238,245,251,.12);overflow:hidden}
-  .demo-bar i{
-    display:block;height:100%;width:0;border-radius:99px;
-    background:linear-gradient(90deg,var(--blue-deep),var(--blue),#6fc4ff,var(--blue));
-    background-size:220% 100%;animation:barSheen 1.6s linear infinite;
-  }
-  @keyframes barSheen{from{background-position:0 0}to{background-position:-220% 0}}
-  .demo-pct{
-    font-family:var(--mono);font-size:14px;font-weight:600;color:var(--blue);
-    min-width:118px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;
-  }
-  .demo-skills{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:9px}
-  .demo-skills li{
-    border:1px solid var(--line-dark);border-radius:999px;padding:9px 15px;font-size:13.5px;
-    color:var(--muted-dark);opacity:.35;transform:translateY(4px);
-    transition:opacity .35s ease,transform .35s ease,color .35s ease,border-color .35s ease;
-  }
-  .demo-skills li.done{opacity:1;transform:none;color:var(--cream);border-color:rgba(24,158,255,.6)}
-  .demo-skills li.done::before{content:"\2713  ";color:var(--blue);font-weight:700}
-  .demo-note{margin:22px 0 0;font-size:13.5px;color:var(--muted-dark)}
-  .demo-note a{color:var(--blue);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(24,158,255,.45)}
 
   /* ---------- work ---------- */
   .work{padding:0 var(--pad) clamp(90px,11vw,150px)}
@@ -278,6 +225,7 @@
     border-radius:16px;overflow:hidden;position:relative;
     aspect-ratio:16/8.2;display:flex;align-items:center;justify-content:center;
     transition:transform .5s cubic-bezier(.2,.7,.2,1);
+    box-shadow:0 18px 40px rgba(7,18,30,.2);
   }
   .grid.two .panel{aspect-ratio:4/2.85}
   .card:hover .panel{transform:translateY(-4px)}
@@ -286,7 +234,7 @@
     margin:20px 0 4px;letter-spacing:-.02em;
   }
   .card .kind{margin:0;font-size:14px;color:var(--muted-dark);font-weight:600}
-  .card .desc{margin:12px 0 0;font-size:15.5px;line-height:1.6;color:#c6d6e4;max-width:46em}
+  .card .desc{margin:12px 0 0;font-size:15.5px;line-height:1.6;color:#0d2f4d;max-width:46em}
 
   /* before / after strip */
   .ba{
@@ -295,32 +243,33 @@
   }
   .ba .side{
     border:1px solid var(--line-dark);border-radius:12px;padding:13px 16px;
-    font-size:14px;line-height:1.45;color:var(--muted-dark);
+    font-size:14px;line-height:1.45;color:var(--muted-dark);background:rgba(255,255,255,.2);
   }
-  .ba .side b{display:block;color:var(--cream);font-size:15px;margin-top:3px}
-  .ba .side.after{border-color:rgba(24,158,255,.55);background:rgba(24,158,255,.08);color:#a8cdea}
+  .ba .side b{display:block;color:var(--ink);font-size:15px;margin-top:3px}
+  .ba .side.after{border-color:var(--dark);background:var(--dark);color:#b9dcf7}
+  .ba .side.after b{color:#fff}
   .ba .tag{
     font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
   }
-  .ba .side.after .tag{color:var(--blue)}
-  .ba .arr{align-self:center;font-family:var(--display);font-weight:700;font-size:24px;color:var(--blue)}
+  .ba .side.after .tag{color:#6fc4ff}
+  .ba .arr{align-self:center;font-family:var(--display);font-weight:700;font-size:24px;color:var(--ink)}
 
   .more-btn{
     margin-top:16px;background:none;border:1px solid var(--line-dark);color:var(--cream);
     border-radius:999px;padding:9px 18px;min-height:38px;font-size:13.5px;font-weight:600;
     transition:border-color .25s ease,background .25s ease;
   }
-  .more-btn:hover{border-color:var(--blue);background:rgba(24,158,255,.12)}
-  .details{display:none;margin:16px 0 0;padding:0 0 0 18px;color:#c6d6e4;font-size:15px;line-height:1.65;max-width:46em}
+  .more-btn:hover{border-color:var(--ink);background:rgba(255,255,255,.25)}
+  .details{display:none;margin:16px 0 0;padding:0 0 0 18px;color:#0d2f4d;font-size:15px;line-height:1.65;max-width:46em}
   .details li{margin:6px 0}
-  .details li::marker{color:var(--blue)}
+  .details li::marker{color:#fff}
   .card.open .details{display:block}
   .card .ext{
     display:inline-flex;align-items:center;min-height:38px;margin-top:16px;margin-left:10px;
-    font-size:13.5px;font-weight:700;color:var(--blue);text-decoration:none;
-    border-bottom:1px solid rgba(24,158,255,.45);padding-bottom:2px;
+    font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:none;
+    border-bottom:2px solid rgba(255,255,255,.8);padding-bottom:2px;
   }
-  .card .ext:hover{border-bottom-color:var(--blue)}
+  .card .ext:hover{border-bottom-color:var(--ink)}
 
   /* panels: designed visuals, one per project */
   .p-gov{background:linear-gradient(120deg,#eaf3fb,#d3e7f6);color:var(--ink);padding:6%}
@@ -333,7 +282,7 @@
   .gov-num{font-family:var(--display);font-weight:700;letter-spacing:-.03em;font-size:clamp(52px,7vw,104px);line-height:.9;white-space:nowrap}
   .gov-num small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-light);margin-top:12px}
 
-  .p-gapless{background:linear-gradient(125deg,#0b2a44,#0e4d7d 58%,#189eff);color:#fff;padding:5%}
+  .p-gapless{background:linear-gradient(125deg,#07121e,#0b3a5f 58%,#0077cc);color:#fff;padding:5%;border:1px solid rgba(255,255,255,.45)}
   .gapless-wrap{display:flex;align-items:center;gap:clamp(24px,5vw,80px);justify-content:center;width:100%}
   .phone{
     width:clamp(130px,17vw,205px);aspect-ratio:9/18.6;background:#fff;border-radius:30px;
@@ -391,10 +340,11 @@
   .cert-link:focus-visible{outline:3px solid #d97757;outline-offset:4px}
   .hero-foot a,.stats .num a{text-decoration:none;cursor:pointer}
   .hero-foot a:hover,.stats .num a:hover{text-decoration:underline;text-underline-offset:4px}
-  .cert-card .ba .side.after{border-color:rgba(217,119,87,.65);background:rgba(217,119,87,.13);color:#f3c9ac}
+  .cert-card .ba .side.after{border-color:#7c2d12;background:#7c2d12;color:#ffe0c7}
   .cert-card .ba .side.after .tag{color:#ffb37a}
-  .card .ext.cert-ext{margin-left:0;color:#ffb37a;border-bottom-color:rgba(255,179,122,.5)}
-  .card .ext.cert-ext:hover{border-bottom-color:#ffb37a}
+  .cert-card .ba .side.after b{color:#fff}
+  .card .ext.cert-ext{margin-left:0;color:#4a1c05;border-bottom-color:rgba(255,255,255,.8)}
+  .card .ext.cert-ext:hover{border-bottom-color:#4a1c05}
 
   /* ---------- about ---------- */
   .about{
@@ -438,19 +388,30 @@
   .rows .sep{margin:0 10px;color:var(--muted-light)}
 
   /* ---------- footer ---------- */
-  footer{background:var(--dark);color:var(--cream);padding:clamp(80px,10vw,130px) var(--pad) 0;overflow:hidden}
+  footer{background:var(--gapless);color:var(--ink);padding:clamp(80px,10vw,130px) var(--pad) 0;overflow:hidden}
+  footer .dot{color:#fff}
+  .foot-note{
+    margin:clamp(44px,6vw,72px) 0 0;display:flex;justify-content:space-between;
+    gap:14px 40px;flex-wrap:wrap;font-size:15px;font-weight:600;color:#0d2f4d;
+  }
+  .skyline{display:block;width:100%;height:auto;margin-top:18px}
+  .skyline .bldg{fill:rgba(255,255,255,.16);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+  .skyline .detail{fill:none;stroke:rgba(7,18,30,.55);stroke-width:1.6}
+  .skyline .star{fill:#fff}
+  .skyline .orbit{fill:none;stroke:rgba(255,255,255,.85);stroke-width:1.8;stroke-dasharray:5 6}
+  .skyline .ground{stroke:var(--ink);stroke-width:3}
   footer .foot-name{
     font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:.92;
     font-size:clamp(52px,10.6vw,164px);text-transform:uppercase;
   }
   .foot-bar{
-    margin-top:clamp(60px,8vw,100px);border-top:1px solid var(--line-dark);
+    margin-top:0;border-top:1px solid var(--line-dark);
     padding:22px 0 calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     font-size:13.5px;color:var(--muted-dark);
   }
   .foot-bar a{color:var(--muted-dark);text-decoration:none;display:inline-flex;align-items:center;min-height:36px;padding:4px 2px}
-  .foot-bar a:hover{color:var(--cream)}
+  .foot-bar a:hover{color:var(--ink)}
   .foot-bar .mid a{margin:0 4px}
 
   /* reveal: gentle rise only, content is never hidden waiting for scroll */
@@ -461,7 +422,7 @@
     .reveal{opacity:1;transform:none;transition:none}
     .card:hover .panel{transform:none}
     .intro{display:none}
-    .hero h1,.hero h1 .dot,.phone,.phone .bar i,.demo-bar i,.hero-ring::before{animation:none}
+    .hero h1,.hero h1 .dot,.phone,.phone .bar i,.hero-ring::before{animation:none}
     .hero h1{z-index:2}
   }
 
@@ -486,9 +447,6 @@
     .phone{width:158px;padding:16px 14px;border-width:6px}
     .phone .g-logo{width:50px}
     .phone .checks li{font-size:11px;padding:6px 0}
-    .demo-grid{grid-template-columns:1fr}
-    .demo-arrow{padding-top:0;transform:rotate(90deg);justify-self:start;margin-left:14px}
-    .demo-pct{min-width:0}
     .ba{grid-template-columns:1fr}
     .ba .arr{transform:rotate(90deg);justify-self:start;margin-left:16px;line-height:1}
     .connect{font-size:17vw}
@@ -538,34 +496,6 @@
       <li><span class="num">6M</span><span class="lbl">people reached by a mandated healthcare transparency tool</span></li>
       <li><span class="num"><a href="https://www.credly.com/badges/63380a9f-53d7-4f96-8a7e-b31633163e66" target="_blank" rel="noopener" aria-label="View Claude Certified Developer credential on Credly">CCDV-F</a></span><span class="lbl">Claude Certified Developer, Foundations. Anthropic, via the Claude Partner Network</span></li>
     </ul>
-  </div>
-</section>
-
-<section class="dark demo" data-theme="dark" aria-label="Gapless mini demo">
-  <div class="demo-box reveal">
-    <h2>Try Gapless, mini version<span class="dot">.</span></h2>
-    <p class="demo-sub">Pick where you are and where you want to be. Watch the gap close.</p>
-    <div class="demo-grid">
-      <div>
-        <span class="demo-lbl" id="demoFromLbl">You are a</span>
-        <div class="chips" role="group" aria-labelledby="demoFromLbl" id="demoFrom"></div>
-      </div>
-      <div class="demo-arrow" aria-hidden="true">&rarr;</div>
-      <div>
-        <span class="demo-lbl" id="demoToLbl">You want to be a</span>
-        <div class="chips" role="group" aria-labelledby="demoToLbl" id="demoTo"></div>
-      </div>
-    </div>
-    <div class="demo-out">
-      <p class="demo-route" id="demoRoute"></p>
-      <p class="demo-carry" id="demoCarry"></p>
-      <div class="demo-bar-row">
-        <div class="demo-bar" aria-hidden="true"><i id="demoFill"></i></div>
-        <span class="demo-pct" id="demoPct">0% there</span>
-      </div>
-      <ul class="demo-skills" id="demoSkills"></ul>
-      <p class="demo-note">The real app builds this from your resume, with free learning and live jobs. <a href="https://testflight.apple.com/join/cU9TYpEq" target="_blank" rel="noopener">Try it on TestFlight &#8599;</a></p>
-    </div>
   </div>
 </section>
 
@@ -814,6 +744,50 @@
 
 <footer data-theme="dark">
   <div class="foot-name reveal" aria-hidden="true">Kishan<br>Kathrotia<span class="dot">.</span></div>
+  <p class="foot-note"><span>Chicago, looking up.</span><span>Space, philosophy, and systems that fit together.</span></p>
+  <svg class="skyline" viewBox="0 0 1200 190" role="img" aria-label="Line drawing of the Chicago skyline under a small orbit">
+    <circle class="star" cx="90" cy="34" r="3"/>
+    <circle class="star" cx="210" cy="18" r="2.4"/>
+    <circle class="star" cx="420" cy="28" r="2.6"/>
+    <circle class="star" cx="700" cy="16" r="2.4"/>
+    <circle class="star" cx="1020" cy="30" r="3"/>
+    <circle class="star" cx="1130" cy="58" r="2.4"/>
+    <ellipse class="orbit" cx="905" cy="42" rx="74" ry="20" transform="rotate(-14 905 42)"/>
+    <circle class="star" cx="905" cy="42" r="6"/>
+    <circle class="star" cx="972" cy="26" r="3.6"/>
+    <!-- low blocks -->
+    <path class="bldg" d="M8 172 V118 H74 V172 Z"/>
+    <path class="bldg" d="M74 172 V132 H128 V172 Z"/>
+    <!-- Chicago Water Tower -->
+    <path class="bldg" d="M150 172 V104 L166 78 L182 104 V172 Z"/>
+    <path class="detail" d="M158 122 h16 M158 140 h16"/>
+    <!-- Marina City corncob -->
+    <path class="bldg" d="M214 172 V66 a26 14 0 0 1 52 0 V172 Z"/>
+    <path class="detail" d="M214 88 h52 M214 108 h52 M214 128 h52 M214 148 h52"/>
+    <!-- Aon Center -->
+    <path class="bldg" d="M300 172 V44 H366 V172 Z"/>
+    <path class="detail" d="M316 44 V172 M333 44 V172 M350 44 V172"/>
+    <path class="bldg" d="M366 172 V116 H424 V172 Z"/>
+    <!-- Willis Tower, twin antennas -->
+    <path class="detail" d="M472 52 V8 M522 52 V8"/>
+    <path class="bldg" d="M448 172 V92 H472 V52 H522 V92 H546 V172 Z"/>
+    <path class="detail" d="M472 92 V172 M497 52 V172 M522 92 V172"/>
+    <path class="bldg" d="M546 172 V126 H606 V172 Z"/>
+    <!-- Trump tower spire -->
+    <path class="detail" d="M668 40 V12"/>
+    <path class="bldg" d="M628 172 V84 H648 V56 L668 40 L688 56 V84 H708 V172 Z"/>
+    <path class="detail" d="M648 84 V172 M668 56 V172 M688 84 V172"/>
+    <path class="bldg" d="M708 172 V110 H768 V172 Z"/>
+    <!-- John Hancock, tapered with X bracing -->
+    <path class="bldg" d="M800 172 L822 48 H884 L906 172 Z"/>
+    <path class="detail" d="M806 140 L898 84 M900 140 L808 84 M814 96 L892 140 M892 96 L814 140"/>
+    <path class="bldg" d="M906 172 V122 H966 V172 Z"/>
+    <path class="bldg" d="M966 172 V78 H1030 V172 Z"/>
+    <path class="detail" d="M982 78 V172 M998 78 V172 M1014 78 V172"/>
+    <path class="bldg" d="M1030 172 V130 H1096 V172 Z"/>
+    <path class="bldg" d="M1096 172 V100 H1158 V172 Z"/>
+    <line class="ground" x1="0" y1="172" x2="1200" y2="172"/>
+  </svg>
   <div class="foot-bar">
     <span>&copy; <span id="yr">2026</span> Kishan Kathrotia</span>
     <span class="mid">
@@ -857,22 +831,6 @@
       d.style.setProperty("--o", (0.45 + (s[2] - 7) * 0.09).toFixed(2));
       introDots.appendChild(d);
     });
-  }
-
-  // shared eased bar animator: 0 to 100, calling render(p) each frame
-  function animateBar(render, done){
-    if(reducedMotion){ render(100); if(done) done(); return function(){}; }
-    var raf = null, startAt = null;
-    function frame(ts){
-      if(startAt === null) startAt = ts;
-      var x = Math.min((ts - startAt) / 1800, 1);
-      var p = 100 * (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
-      render(p);
-      if(x < 1){ raf = window.requestAnimationFrame(frame); }
-      else if(done){ done(); }
-    }
-    raf = window.requestAnimationFrame(frame);
-    return function(){ if(raf !== null) window.cancelAnimationFrame(raf); };
   }
 
   // Gapless phone bar: fills to 100%, holds, resets and loops while on screen
@@ -920,89 +878,6 @@
       });
     }, {threshold: 0.35});
     gapIO.observe(gapPanel);
-  }
-
-  // Gapless mini demo: pick current and target, bar animates, skills check off
-  var demoFrom = [
-    {name:"Cashier", carry:"Customer insight carries over. The rest is learnable."},
-    {name:"Warehouse Associate", carry:"Process discipline carries over. The rest is learnable."},
-    {name:"Project Coordinator", carry:"Delivery coordination carries over. The rest is learnable."}
-  ];
-  var demoTo = [
-    {name:"Data Analyst", skills:["SQL basics","Spreadsheet analysis","Dashboards"]},
-    {name:"AI Program Manager", skills:["Agent design","AI governance","Evals and metrics"]},
-    {name:"UX Designer", skills:["User research","Wireframing","Prototyping"]}
-  ];
-  var fromWrap = document.getElementById("demoFrom");
-  var toWrap = document.getElementById("demoTo");
-  var demoRoute = document.getElementById("demoRoute");
-  var demoCarry = document.getElementById("demoCarry");
-  var demoFill = document.getElementById("demoFill");
-  var demoPct = document.getElementById("demoPct");
-  var demoSkills = document.getElementById("demoSkills");
-  if(fromWrap && toWrap && demoFill){
-    var selFrom = 0, selTo = 0, cancelDemo = null;
-    function buildChips(wrap, items, onPick){
-      items.forEach(function(item, i){
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "chip-btn";
-        b.textContent = item.name;
-        b.setAttribute("aria-pressed", "false");
-        b.addEventListener("click", function(){ onPick(i); });
-        wrap.appendChild(b);
-      });
-    }
-    function markChips(wrap, sel){
-      Array.prototype.forEach.call(wrap.children, function(b, i){
-        b.classList.toggle("on", i === sel);
-        b.setAttribute("aria-pressed", i === sel ? "true" : "false");
-      });
-    }
-    function runDemo(){
-      markChips(fromWrap, selFrom);
-      markChips(toWrap, selTo);
-      demoRoute.innerHTML = "";
-      demoRoute.appendChild(document.createTextNode(demoFrom[selFrom].name + " "));
-      var arr = document.createElement("span");
-      arr.className = "arr";
-      arr.textContent = "\u2192";
-      demoRoute.appendChild(arr);
-      demoRoute.appendChild(document.createTextNode(" " + demoTo[selTo].name));
-      demoCarry.textContent = demoFrom[selFrom].carry;
-      demoSkills.innerHTML = "";
-      var lis = demoTo[selTo].skills.map(function(s){
-        var li = document.createElement("li");
-        li.textContent = s;
-        demoSkills.appendChild(li);
-        return li;
-      });
-      if(cancelDemo) cancelDemo();
-      var marks = [30, 65, 98];
-      cancelDemo = animateBar(function(p){
-        demoFill.style.width = p + "%";
-        var n = Math.round(p);
-        demoPct.textContent = n >= 100 ? "100% \u00B7 gap closed" : n + "% there";
-        lis.forEach(function(li, i){ li.classList.toggle("done", p >= marks[i]); });
-      });
-    }
-    buildChips(fromWrap, demoFrom, function(i){ selFrom = i; runDemo(); });
-    buildChips(toWrap, demoTo, function(i){ selTo = i; runDemo(); });
-    // run once when it first scrolls into view
-    var demoBox = document.querySelector(".demo-box");
-    if(demoBox && "IntersectionObserver" in window){
-      var ran = false;
-      var demoIO = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){
-          if(e.isIntersecting && !ran){ ran = true; runDemo(); demoIO.disconnect(); }
-        });
-      }, {threshold: 0.3});
-      demoIO.observe(demoBox);
-      markChips(fromWrap, selFrom);
-      markChips(toWrap, selTo);
-    } else {
-      runDemo();
-    }
   }
 
   // expandable project detail
