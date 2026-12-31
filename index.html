@@ -60,15 +60,17 @@
 
   /* ---------- nav ---------- */
   nav{
-    position:fixed;top:16px;left:var(--pad);z-index:50;
+    position:fixed;top:0;left:0;right:0;z-index:50;
     display:flex;gap:clamp(18px,3vw,38px);
-    padding:6px 20px 4px;border-radius:999px;
+    padding:8px var(--pad) 6px;
     color:var(--ink);
-    background:rgba(248,252,254,.88);
-    border:1px solid rgba(11,23,36,.14);
-    box-shadow:0 8px 24px rgba(11,23,36,.10);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    background:#fff;
+    border-bottom:1px solid rgba(11,23,36,.12);
+    transition:transform .35s ease;
   }
+  nav.nav-hidden{transform:translateY(-100%)}
+  nav:focus-within{transform:none}
+  .work,.about,.contact{scroll-margin-top:64px}
   nav.on-dark a::after{background:var(--blue-deep)}
   nav a{
     position:relative;text-decoration:none;font-size:15px;font-weight:600;
@@ -231,7 +233,7 @@
   .stats .lbl{display:block;margin-top:8px;font-size:14.5px;line-height:1.5;color:#2c465e}
 
   /* ---------- work ---------- */
-  .work{padding:0 var(--pad) clamp(90px,11vw,150px)}
+  .work{padding:clamp(64px,8vw,96px) var(--pad) clamp(90px,11vw,150px);background:#fff}
   .cat{
     font-family:var(--display);font-weight:700;letter-spacing:-.025em;
     font-size:clamp(34px,3.8vw,54px);margin:clamp(70px,8vw,110px) 0 34px;
@@ -272,7 +274,7 @@
   }
   .ba .side{
     border:1px solid rgba(11,23,36,.24);border-radius:12px;padding:14px 16px;
-    font-size:14.5px;line-height:1.5;color:#2c465e;background:rgba(255,255,255,.94);
+    font-size:14.5px;line-height:1.5;color:#2c465e;background:#eef5fb;
   }
   .ba .side b{display:block;color:var(--ink);font-size:15px;margin-top:3px}
   .ba .side.after{border-color:var(--dark);background:var(--dark);color:#b9dcf7}
@@ -288,7 +290,7 @@
     border-radius:999px;padding:9px 18px;min-height:38px;font-size:13.5px;font-weight:600;
     transition:border-color .25s ease,background .25s ease;
   }
-  .more-btn:hover{border-color:var(--ink);background:rgba(255,255,255,.4)}
+  .more-btn:hover{border-color:var(--ink);background:#e6f0f8}
   .details{display:none;margin:16px 0 0;padding:0 0 0 18px;color:#1e3448;font-size:15.5px;line-height:1.65;max-width:44em}
   .details li{margin:6px 0}
   .details li::marker{color:var(--blue-deep)}
@@ -366,16 +368,17 @@
   .gapless-copy .big{font-family:var(--display);font-weight:800;letter-spacing:-.03em;font-size:clamp(48px,6.4vw,92px);line-height:.95;display:block}
   .gapless-copy .cap{display:block;margin-top:14px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.88);max-width:24em}
 
-  .p-num{padding:7%;align-items:flex-end;justify-content:flex-start}
-  .p-num .big{font-family:var(--display);font-weight:800;letter-spacing:-.03em;font-size:clamp(56px,6.6vw,96px);line-height:.92;display:block}
-  .p-num .cap{display:block;margin-top:12px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;opacity:.75}
+  .p-num{padding:26px 30px;align-items:flex-end;justify-content:flex-start}
+  .grid.two .p-num{aspect-ratio:2.75/1}
+  .p-num .big{font-family:var(--display);font-weight:800;letter-spacing:-.03em;font-size:clamp(50px,5.2vw,78px);line-height:.92;display:block}
+  .p-num .cap{display:block;margin-top:8px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;opacity:.75}
   .p-hsq{background:linear-gradient(140deg,#dcefe4,#a9d3ba);color:#14301f}
   .p-benefit{background:linear-gradient(140deg,#f3e8cf,#e0c48d);color:#33270f}
   .p-azure{background:linear-gradient(140deg,#d3e4f2,#93b8d6);color:#12283c}
   .p-workday{background:linear-gradient(140deg,#eae3f7,#c2aee3);color:#2d2145}
   .p-scan{background:linear-gradient(140deg,#e8e6da,#c6c0a4);color:#2c2a1c}
   .p-cert{background:linear-gradient(140deg,#ffe7d3,#f5b183);color:#3d2317;border:1px solid rgba(217,119,87,.5)}
-  .p-cert .big{font-size:clamp(44px,5.4vw,76px)}
+  .p-cert .big{font-size:clamp(42px,4.6vw,64px)}
   .p-cert .cap{color:#9c4a26;opacity:1}
   .cert-link{display:block;text-decoration:none;color:inherit;cursor:pointer;border-radius:16px}
   .cert-link:focus-visible{outline:3px solid #d97757;outline-offset:4px}
@@ -472,6 +475,7 @@
     html{scroll-behavior:auto}
     .reveal{opacity:1;transform:none;transition:none}
     .card:hover .panel{transform:none}
+    nav{transition:none}
     .intro{display:none}
     .hero h1,.hero-star,.phone,.phone .bar i,.hero-ring::before,.starfield i,.dots8 i,.cat::before,.skyline .star{animation:none}
     .hero h1{z-index:2}
@@ -487,6 +491,10 @@
     .grid.two{grid-template-columns:1fr}
     .panel{aspect-ratio:4/3}
     .grid.two .panel{aspect-ratio:4/3}
+    .grid.two .p-num{aspect-ratio:2.6/1}
+    .p-num{padding:20px 22px}
+    .p-num .big{font-size:50px}
+    .p-cert .big{font-size:42px}
     .gov-num{display:none}
     .dots32{width:38%}
     .dots8{width:34%}
@@ -503,7 +511,7 @@
     .connect{font-size:17vw}
     footer .foot-name{font-size:13.5vw}
     .roles li{flex-direction:column;gap:2px}
-    nav{gap:18px;left:16px;padding:6px 16px 4px}
+    nav{gap:20px;padding:8px 20px 6px}
     .foot-note span:last-child{text-align:left}
     nav a{font-size:14px}
   }
@@ -605,11 +613,6 @@
       <h3>Gapless: iOS Skill-Gap App</h3>
       <p class="kind">Founder and Technical Architect &middot; SwiftUI, Supabase</p>
       <p class="desc">A SQL role inventory answers first. An LLM steps in only for roles not in it, and the server resolves verified links, so output stays grounded. Now in TestFlight soft launch.</p>
-      <div class="ba">
-        <div class="side"><span class="tag">Before</span><b>No plan</b>Just a target role</div>
-        <div class="arr" aria-hidden="true">&rarr;</div>
-        <div class="side after"><span class="tag">After</span><b>100% gap closed</b>Free learning, live jobs</div>
-      </div>
       <button class="more-btn" type="button" aria-expanded="false">More detail</button>
       <a class="ext" href="https://testflight.apple.com/join/cU9TYpEq" target="_blank" rel="noopener">Try it on TestFlight &#8599;</a>
       <ul class="details">
@@ -628,12 +631,7 @@
       </div>
       <h3>HSQ1 Tool Product Launch</h3>
       <p class="kind">Kyruus Health &middot; Healthcare transparency</p>
-      <p class="desc">A federally mandated cost transparency tool, delivered on a strict government timeline.</p>
-      <div class="ba">
-        <div class="side"><span class="tag">Before</span><b>Mandated deadline</b>15+ carriers to integrate</div>
-        <div class="arr" aria-hidden="true">&rarr;</div>
-        <div class="side after"><span class="tag">After</span><b>6M people reached</b>Through my clients</div>
-      </div>
+      <p class="desc">A federally mandated cost transparency tool, delivered on a strict government timeline with 15+ carriers integrated.</p>
       <button class="more-btn" type="button" aria-expanded="false">More detail</button>
       <ul class="details">
         <li>Brought back after rollout to help run a $5M SaaS portfolio.</li>
@@ -647,12 +645,7 @@
       </div>
       <h3>BenefitConnect Transformation</h3>
       <p class="kind">WTW &middot; Benefits platform</p>
-      <p class="desc">Health enrollment and pension data, integrated across employers, carriers and financial institutions.</p>
-      <div class="ba">
-        <div class="side"><span class="tag">Before</span><b>Fragmented data</b>Enrollment and pension split</div>
-        <div class="arr" aria-hidden="true">&rarr;</div>
-        <div class="side after"><span class="tag">After</span><b>750K to 1M a year</b>Across my clients</div>
-      </div>
+      <p class="desc">Health enrollment and pension data, integrated across employers, carriers and financial institutions for 750K to 1M people a year.</p>
       <button class="more-btn" type="button" aria-expanded="false">More detail</button>
       <ul class="details">
         <li>140+ enhancements. 7 vendors and carriers across 9 clients.</li>
@@ -680,12 +673,7 @@
       </div>
       <h3>Workday EHR Integrations</h3>
       <p class="kind">WTW &middot; Workday, EHR data</p>
-      <p class="desc">Tailored each Workday setup for new EHR data, carrier by carrier.</p>
-      <div class="ba">
-        <div class="side"><span class="tag">Before</span><b>EHR data changes</b>Rework risk per carrier</div>
-        <div class="arr" aria-hidden="true">&rarr;</div>
-        <div class="side after"><span class="tag">After</span><b>20+ carriers updated</b>No rework</div>
-      </div>
+      <p class="desc">Tailored each Workday setup for new EHR data, carrier by carrier, with no rework.</p>
     </article>
   </div>
 
@@ -699,11 +687,6 @@
       <h3>Scan-to-Order Automation</h3>
       <p class="kind">Gita Corporation, family-owned &middot; Operations</p>
       <p class="desc">An Excel template with SKU barcodes that accounting scans into QuickBooks.</p>
-      <div class="ba">
-        <div class="side"><span class="tag">Before</span><b>90 minutes</b>Per purchase order</div>
-        <div class="arr" aria-hidden="true">&rarr;</div>
-        <div class="side after"><span class="tag">After</span><b>20 minutes</b>Scan, done</div>
-      </div>
     </article>
 
     <article class="card cert-card">
@@ -714,11 +697,6 @@
       <h3>Claude Certified Developer</h3>
       <p class="kind">Foundations &middot; Claude API, Claude Code, MCP</p>
       <p class="desc">Proctored exam, open only to Claude Partner Network organizations. Sponsored via the network.</p>
-      <div class="ba">
-        <div class="side"><span class="tag">Before</span><b>Partner-only exam</b>Claude API, Code, MCP</div>
-        <div class="arr" aria-hidden="true">&rarr;</div>
-        <div class="side after"><span class="tag">After</span><b>CCDV-F earned</b>Dec 2026</div>
-      </div>
       <span class="ext cert-ext">View credential on Credly &#8599;</span>
       </a>
     </article>
@@ -797,7 +775,7 @@
 
 <footer data-theme="dark">
   <div class="foot-name reveal" aria-hidden="true">Kishan<br>Kathrotia<span class="dot">.</span></div>
-  <p class="foot-note"><span>Chicago, looking up.</span><span>Space and philosophy, applied to work: small parts, big systems, get the fit right.</span></p>
+  <p class="foot-note"><span>Chicago, looking up.</span></p>
   <svg class="skyline" viewBox="0 0 1200 190" role="img" aria-label="Line drawing of the Chicago skyline under a small orbit">
     <circle class="star" cx="90" cy="34" r="3"/>
     <circle class="star" cx="210" cy="18" r="2.4"/>
@@ -890,10 +868,7 @@
   var heroStars = document.getElementById("heroStars");
   if(heroStars){
     var starSpots = [
-      [58,10,13],[66,22,9],[74,8,16],[82,18,10],[90,12,14],[96,26,9],
-      [62,38,8],[88,36,12],[95,46,8],[70,52,7],[84,58,9],[93,66,13],
-      [64,70,8],[78,78,10],[90,84,8],[56,84,7],[98,80,10],[52,26,7],
-      [76,34,7],[68,90,9]
+      [91,9,12],[96,20,8],[94,44,9],[90,68,11],[96,84,8]
     ];
     starSpots.forEach(function(s, i){
       var star = document.createElement("i");
@@ -991,7 +966,15 @@
     return document.getElementById(id);
   }).filter(Boolean);
 
+  var lastY = window.scrollY;
   function onScroll(){
+    var yNow = window.scrollY;
+    if(yNow > 140 && yNow > lastY + 4){
+      nav.classList.add("nav-hidden");
+    } else if(yNow < lastY - 4 || yNow <= 140){
+      nav.classList.remove("nav-hidden");
+    }
+    lastY = yNow;
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var pct = max > 0 ? Math.min(window.scrollY / max, 1) * 100 : 0;
     if(progressFill) progressFill.style.width = pct + "%";
