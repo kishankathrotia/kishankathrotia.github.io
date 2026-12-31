@@ -382,12 +382,15 @@
   .p-hsq{background:linear-gradient(140deg,#dcefe4,#a9d3ba);color:#14301f}
   .p-benefit{background:linear-gradient(140deg,#f3e8cf,#e0c48d);color:#33270f}
   .p-azure{background:linear-gradient(140deg,#d3e4f2,#93b8d6);color:#12283c}
-  .p-workday{background:linear-gradient(140deg,#f0ddd4,#d3a48f);color:#3a1f16}
+  .p-workday{background:linear-gradient(140deg,#eae3f7,#c2aee3);color:#2d2145}
   .p-scan{background:linear-gradient(140deg,#e8e6da,#c6c0a4);color:#2c2a1c}
-  .p-cert{background:linear-gradient(140deg,#fdeadd,#f8cfae);color:#3d2317;border:1px solid rgba(217,119,87,.45);text-decoration:none}
+  .p-cert{background:linear-gradient(140deg,#ffe7d3,#f5b183);color:#3d2317;border:1px solid rgba(217,119,87,.5)}
   .p-cert .big{font-size:clamp(44px,5.4vw,76px)}
   .p-cert .cap{color:#9c4a26;opacity:1}
-  a.p-cert:focus-visible{outline:3px solid #d97757;outline-offset:3px}
+  .cert-link{display:block;text-decoration:none;color:inherit;cursor:pointer;border-radius:16px}
+  .cert-link:focus-visible{outline:3px solid #d97757;outline-offset:4px}
+  .hero-foot a,.stats .num a{text-decoration:none;cursor:pointer}
+  .hero-foot a:hover,.stats .num a:hover{text-decoration:underline;text-underline-offset:4px}
   .cert-card .ba .side.after{border-color:rgba(217,119,87,.65);background:rgba(217,119,87,.13);color:#f3c9ac}
   .cert-card .ba .side.after .tag{color:#ffb37a}
   .card .ext.cert-ext{margin-left:0;color:#ffb37a;border-bottom-color:rgba(255,179,122,.5)}
@@ -520,7 +523,7 @@
   <div class="hero-foot">
     <span><b>32 &rarr; 8</b> agents governed</span>
     <span><b>6M</b> people reached</span>
-    <span><b>CCDV-F</b> Anthropic</span>
+    <span><a href="https://www.credly.com/badges/63380a9f-53d7-4f96-8a7e-b31633163e66" target="_blank" rel="noopener" aria-label="View Claude Certified Developer credential on Credly"><b>CCDV-F</b> Anthropic</a></span>
   </div>
 </header>
 
@@ -533,7 +536,7 @@
     <ul class="stats reveal">
       <li><span class="num">32 <span class="arr">&rarr;</span> 8</span><span class="lbl">Copilot Studio agents consolidated for 1,000+ employees</span></li>
       <li><span class="num">6M</span><span class="lbl">people reached by a mandated healthcare transparency tool</span></li>
-      <li><span class="num">CCDV-F</span><span class="lbl">Claude Certified Developer, Foundations. Anthropic, via the Claude Partner Network</span></li>
+      <li><span class="num"><a href="https://www.credly.com/badges/63380a9f-53d7-4f96-8a7e-b31633163e66" target="_blank" rel="noopener" aria-label="View Claude Certified Developer credential on Credly">CCDV-F</a></span><span class="lbl">Claude Certified Developer, Foundations. Anthropic, via the Claude Partner Network</span></li>
     </ul>
   </div>
 </section>
@@ -721,9 +724,10 @@
     </article>
 
     <article class="card cert-card">
-      <a class="panel p-num p-cert" href="https://www.credly.com/badges/63380a9f-53d7-4f96-8a7e-b31633163e66" target="_blank" rel="noopener" aria-label="View Claude Certified Developer credential on Credly">
+      <a class="cert-link" href="https://www.credly.com/badges/63380a9f-53d7-4f96-8a7e-b31633163e66" target="_blank" rel="noopener" aria-label="View Claude Certified Developer credential on Credly">
+      <div class="panel p-num p-cert" aria-hidden="true">
         <div><span class="big">CCDV-F</span><span class="cap">Anthropic &middot; Dec 2026</span></div>
-      </a>
+      </div>
       <h3>Claude Certified Developer</h3>
       <p class="kind">Foundations &middot; Claude API, Claude Code, MCP</p>
       <p class="desc">Proctored exam, open only to Claude Partner Network organizations. Sponsored via the network.</p>
@@ -732,7 +736,8 @@
         <div class="arr" aria-hidden="true">&rarr;</div>
         <div class="side after"><span class="tag">After</span><b>CCDV-F earned</b>Dec 2026</div>
       </div>
-      <a class="ext cert-ext" href="https://www.credly.com/badges/63380a9f-53d7-4f96-8a7e-b31633163e66" target="_blank" rel="noopener">View credential on Credly &#8599;</a>
+      <span class="ext cert-ext">View credential on Credly &#8599;</span>
+      </a>
     </article>
   </div>
 </main>
