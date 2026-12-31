@@ -384,9 +384,14 @@
   .p-azure{background:linear-gradient(140deg,#d3e4f2,#93b8d6);color:#12283c}
   .p-workday{background:linear-gradient(140deg,#f0ddd4,#d3a48f);color:#3a1f16}
   .p-scan{background:linear-gradient(140deg,#e8e6da,#c6c0a4);color:#2c2a1c}
-  .p-cert{background:linear-gradient(140deg,#0d1d2e,#173550);color:var(--cream);border:1px solid var(--line-dark)}
+  .p-cert{background:linear-gradient(140deg,#fdeadd,#f8cfae);color:#3d2317;border:1px solid rgba(217,119,87,.45);text-decoration:none}
   .p-cert .big{font-size:clamp(44px,5.4vw,76px)}
-  .p-cert .cap{color:var(--blue);opacity:1}
+  .p-cert .cap{color:#9c4a26;opacity:1}
+  a.p-cert:focus-visible{outline:3px solid #d97757;outline-offset:3px}
+  .cert-card .ba .side.after{border-color:rgba(217,119,87,.65);background:rgba(217,119,87,.13);color:#f3c9ac}
+  .cert-card .ba .side.after .tag{color:#ffb37a}
+  .card .ext.cert-ext{margin-left:0;color:#ffb37a;border-bottom-color:rgba(255,179,122,.5)}
+  .card .ext.cert-ext:hover{border-bottom-color:#ffb37a}
 
   /* ---------- about ---------- */
   .about{
@@ -715,10 +720,10 @@
       </div>
     </article>
 
-    <article class="card">
-      <div class="panel p-num p-cert" aria-hidden="true">
+    <article class="card cert-card">
+      <a class="panel p-num p-cert" href="https://www.credly.com/badges/63380a9f-53d7-4f96-8a7e-b31633163e66" target="_blank" rel="noopener" aria-label="View Claude Certified Developer credential on Credly">
         <div><span class="big">CCDV-F</span><span class="cap">Anthropic &middot; Dec 2026</span></div>
-      </div>
+      </a>
       <h3>Claude Certified Developer</h3>
       <p class="kind">Foundations &middot; Claude API, Claude Code, MCP</p>
       <p class="desc">Proctored exam, open only to Claude Partner Network organizations. Sponsored via the network.</p>
@@ -727,6 +732,7 @@
         <div class="arr" aria-hidden="true">&rarr;</div>
         <div class="side after"><span class="tag">After</span><b>CCDV-F earned</b>Dec 2026</div>
       </div>
+      <a class="ext cert-ext" href="https://www.credly.com/badges/63380a9f-53d7-4f96-8a7e-b31633163e66" target="_blank" rel="noopener">View credential on Credly &#8599;</a>
     </article>
   </div>
 </main>
