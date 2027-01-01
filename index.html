@@ -374,6 +374,144 @@
   .foot-bar a:hover{color:var(--white)}
   .foot-bar .mid a{margin:0 4px}
 
+  /* descent: deep space at the top, Chicago ground level at the bottom.
+     Each section is one altitude band; gradients chain into the next. */
+  body{background:#010108}
+  .progress{mix-blend-mode:difference}
+  nav{background:rgba(3,3,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:rgba(255,255,255,.14)}
+
+  /* altitude readout: where you are on the way down */
+  .altitude{
+    position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:55;
+    display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;
+  }
+  .altitude .track{width:2px;height:120px;background:rgba(140,155,180,.5);border-radius:2px;position:relative}
+  .altitude .dot{
+    position:absolute;left:50%;top:0;width:9px;height:9px;border-radius:50%;
+    background:#ffd98a;box-shadow:0 0 0 3px rgba(0,0,0,.28);transform:translate(-50%,-50%);
+  }
+  .altitude .lbl{
+    writing-mode:vertical-rl;font-family:var(--mono);font-size:10.5px;font-weight:600;
+    letter-spacing:.18em;text-transform:uppercase;color:#fff;
+    background:rgba(5,10,25,.55);padding:11px 5px;border-radius:999px;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap;
+  }
+
+  /* hero: deep space, sun in the corner, galaxies behind the name */
+  .hero{
+    background:
+      radial-gradient(900px 620px at 88% -12%,rgba(255,176,66,.22),transparent 60%),
+      radial-gradient(720px 520px at 6% 28%,rgba(124,93,250,.15),transparent 65%),
+      radial-gradient(820px 600px at 92% 88%,rgba(45,140,255,.13),transparent 65%),
+      linear-gradient(180deg,#010108 0%,#040614 55%,#0a1030 100%);
+  }
+  .hero .starfield{inset:-12% 0;transform:translateY(calc(var(--sy,0) * .16px))}
+  .galaxies{
+    position:absolute;inset:-6% 0;width:100%;height:112%;z-index:0;pointer-events:none;
+    transform:translateY(calc(var(--sy,0) * .06px));
+  }
+  .galaxies .gal-mobile{display:none}
+  .sun{
+    position:absolute;z-index:1;right:-15vmin;top:-17vmin;width:54vmin;height:54vmin;
+    border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,#fff8e6 0 17%,#ffe29a 30%,#ffb84d 45%,rgba(255,140,40,.5) 58%,rgba(255,120,30,0) 72%);
+    transform:translateY(calc(var(--sy,0) * .1px));
+  }
+  .sun::after{
+    content:"";position:absolute;inset:-38%;border-radius:50%;
+    background:repeating-conic-gradient(from 0deg,rgba(255,205,110,.13) 0deg 5deg,transparent 5deg 17deg);
+    -webkit-mask-image:radial-gradient(circle,#000 26%,transparent 68%);
+    mask-image:radial-gradient(circle,#000 26%,transparent 68%);
+    animation:corona 110s linear infinite;
+  }
+  @keyframes corona{to{transform:rotate(360deg)}}
+  .hero-eyebrow{color:#aebadd}
+  .hero-eyebrow b{color:#ffd98a}
+  .hero-sub{color:#c3cbe8}
+  .hero-foot{border-top-color:rgba(170,190,240,.25);color:#93a5cf}
+
+  /* statement: low orbit, Earth curving up from below */
+  .statement{
+    position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#0a1030 0%,#0d1742 58%,#12245c 100%);
+    --gray:#c6d3f2;--gray-2:#96aad9;--line:rgba(160,185,240,.25);
+    padding-bottom:clamp(160px,17vw,220px);
+  }
+  .statement-grid{position:relative;z-index:2}
+  .earth{
+    position:absolute;z-index:1;left:50%;top:calc(100% - clamp(92px,12vw,152px));
+    width:175vw;height:175vw;border-radius:50%;transform:translateX(-50%);pointer-events:none;
+    background:radial-gradient(circle at 50% 0%,#cdeeff 0,#5db2ff 6%,#2470d8 15%,#123f8f 32%,#081f52 58%);
+    box-shadow:0 -18px 64px rgba(96,180,255,.5),inset 0 24px 48px rgba(200,235,255,.55);
+  }
+  .earth::before{
+    content:"";position:absolute;inset:0;border-radius:50%;filter:blur(7px);
+    background:
+      radial-gradient(ellipse 430px 36px at 36% 58px,rgba(255,255,255,.8),transparent 70%),
+      radial-gradient(ellipse 340px 30px at 63% 92px,rgba(255,255,255,.65),transparent 70%),
+      radial-gradient(ellipse 520px 44px at 48% 138px,rgba(255,255,255,.42),transparent 70%);
+  }
+
+  /* work: inside the atmosphere, cards as dark glass over twilight blue */
+  .work{
+    position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#12245c 0%,#1a3a7d 34%,#27579c 72%,#356cae 100%);
+    --gray:#dce9fa;--gray-2:#c3d7f4;--line:rgba(185,212,250,.34);
+    --panel:rgba(7,22,52,.8);--panel-2:rgba(16,42,84,.88);
+  }
+  .work-head,.work .grid{position:relative;z-index:2}
+  .work .panel{border-color:rgba(185,212,250,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .work .card:hover .panel{border-color:rgba(220,238,255,.75)}
+  .work .more-btn{border-color:rgba(255,255,255,.55)}
+  .work .flow .node{border-color:rgba(185,212,250,.45)}
+
+  /* about: Chicago sky, clouds and birds, dark text on pale blue */
+  .about{
+    position:relative;overflow:hidden;color:#0d2138;
+    background:linear-gradient(180deg,#356cae 0%,#8fbfec 24%,#cfe7fa 60%,#e8f4fd 100%);
+    --white:#0d2138;--gray:#2f4d6e;--gray-2:#4d6d8f;--line:rgba(70,110,155,.34);
+  }
+  .about h2,.about-grid{position:relative;z-index:2}
+  .about .expertise li{border-color:rgba(70,110,155,.5);background:rgba(255,255,255,.38);color:#2f4d6e}
+  .about .roles a{border-bottom-color:rgba(70,110,155,.5)}
+  .clouds{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+  .clouds i{position:absolute;background:rgba(255,255,255,.9);border-radius:999px;filter:blur(20px);opacity:.65}
+  .clouds i:nth-child(1){width:340px;height:74px;left:-70px;top:12%}
+  .clouds i:nth-child(2){width:460px;height:92px;right:-110px;top:30%}
+  .clouds i:nth-child(3){width:300px;height:66px;left:12%;top:58%}
+  .clouds i:nth-child(4){width:520px;height:100px;right:-140px;top:76%}
+  .clouds i:nth-child(5){width:260px;height:58px;left:38%;top:5%}
+  .birds{position:absolute;right:7%;top:84px;width:190px;height:auto;z-index:1;pointer-events:none}
+  .birds path{fill:none;stroke:#24425f;stroke-width:2.6;stroke-linecap:round}
+
+  /* contact: dawn, almost down */
+  .contact{
+    position:relative;overflow:hidden;color:#14273d;
+    background:linear-gradient(180deg,#e8f4fd 0%,#fdf6ea 68%,#fdeeda 100%);
+    --white:#14273d;--gray:#3d546c;--gray-2:#5a7089;--line:rgba(90,115,140,.32);
+  }
+  .contact-grid{position:relative;z-index:2}
+  .contact .clouds i{opacity:.5}
+
+  /* footer: ground level, sunrise behind the Chicago skyline */
+  footer{
+    border-top:none;color:#1c2b3d;
+    background:linear-gradient(180deg,#fdeeda 0%,#fbd9ae 40%,#f6bd84 76%,#eda06a 100%);
+    --line:rgba(90,70,50,.3);--gray:#4a3a2a;--gray-2:#5f4c38;
+  }
+  .foot-note{color:#43331f}
+  .skyline .bldg{fill:#16283f;stroke:#16283f;stroke-width:2}
+  .skyline .detail{stroke:rgba(255,255,255,.22)}
+  .skyline .star{fill:rgba(70,50,80,.38);animation:none}
+  .skyline .orbit{display:none}
+  .skyline .ground{stroke:#101f33;stroke-width:5}
+  .skyline .rise-halo{fill:rgba(255,214,140,.5)}
+  .skyline .rise-sun{fill:#ffedb8}
+  .skyline .win{fill:#ffd98a}
+  .foot-bar{border-top-color:rgba(60,40,20,.35);color:#33261a}
+  .foot-bar a{color:#33261a}
+  .foot-bar a:hover{color:#000}
+
   .reveal{transform:translateY(14px);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{transform:none}
   @media (prefers-reduced-motion:reduce){
@@ -382,7 +520,7 @@
     .card:hover .panel{transform:none}
     nav{transition:none}
     .intro{display:none}
-    .hero h1 .line > span,.hero-star,.starfield i,.dots32 i,.dots8 i,.skyline .star{animation:none}
+    .hero h1 .line > span,.hero-star,.starfield i,.dots32 i,.dots8 i,.skyline .star,.sun::after{animation:none}
   }
 
   @media (max-width:760px){
@@ -415,6 +553,13 @@
     .connect{font-size:17vw}
     footer .foot-name{font-size:13.5vw}
     .roles li{flex-direction:column;gap:2px}
+    .sun{width:72vmin;height:72vmin;right:-34vmin;top:-26vmin}
+    .altitude{right:7px}
+    .altitude .track{height:84px}
+    .altitude .lbl{font-size:9.5px;padding:9px 4px}
+    .birds{width:118px;top:66px;right:5%}
+    .galaxies .gal-mobile{display:block}
+    .earth{width:260vw;height:260vw}
   }
 </style>
 </head>
@@ -436,8 +581,63 @@
   </div>
 </nav>
 
+<div class="altitude" aria-hidden="true">
+  <span class="lbl" id="altitudeLabel">Deep space</span>
+  <span class="track"><span class="dot" id="altitudeDot"></span></span>
+</div>
+
 <header class="hero" id="home">
   <div class="starfield" id="heroStars" aria-hidden="true"></div>
+  <svg class="galaxies" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="galCore" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>
+        <stop offset="35%" stop-color="#e6ddff" stop-opacity=".55"/>
+        <stop offset="100%" stop-color="#b7a6ff" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="galCoreWarm" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity=".9"/>
+        <stop offset="40%" stop-color="#ffe3b3" stop-opacity=".5"/>
+        <stop offset="100%" stop-color="#ffb84d" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="galBlur" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="5"/>
+      </filter>
+    </defs>
+    <g transform="translate(185,165) rotate(-24)" filter="url(#galBlur)">
+      <ellipse rx="150" ry="44" fill="none" stroke="rgba(183,166,255,.4)" stroke-width="13" stroke-dasharray="90 46 150 60"/>
+      <ellipse rx="112" ry="33" fill="none" stroke="rgba(210,200,255,.55)" stroke-width="10" stroke-dasharray="70 38 120 44"/>
+      <ellipse rx="74" ry="22" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="8" stroke-dasharray="52 30 84 34"/>
+      <ellipse rx="150" ry="44" fill="url(#galCore)"/>
+      <circle r="13" fill="#ffffff" opacity=".9"/>
+    </g>
+    <g transform="translate(965,590) rotate(18)" filter="url(#galBlur)">
+      <ellipse rx="190" ry="54" fill="none" stroke="rgba(125,211,252,.34)" stroke-width="15" stroke-dasharray="110 56 180 70"/>
+      <ellipse rx="142" ry="41" fill="none" stroke="rgba(186,230,253,.5)" stroke-width="11" stroke-dasharray="86 44 140 52"/>
+      <ellipse rx="94" ry="27" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="9" stroke-dasharray="64 36 104 40"/>
+      <ellipse rx="190" ry="54" fill="url(#galCore)"/>
+      <circle r="15" fill="#ffffff" opacity=".9"/>
+    </g>
+    <g transform="translate(130,640) rotate(12)" filter="url(#galBlur)" opacity=".8">
+      <ellipse rx="92" ry="27" fill="none" stroke="rgba(255,205,140,.4)" stroke-width="10" stroke-dasharray="58 34 96 40"/>
+      <ellipse rx="60" ry="18" fill="none" stroke="rgba(255,240,214,.55)" stroke-width="7" stroke-dasharray="42 26 68 28"/>
+      <ellipse rx="92" ry="27" fill="url(#galCoreWarm)"/>
+      <circle r="9" fill="#ffffff" opacity=".85"/>
+    </g>
+    <g class="gal-mobile" transform="translate(505,128) rotate(-20)" filter="url(#galBlur)" opacity=".9">
+      <ellipse rx="118" ry="35" fill="none" stroke="rgba(183,166,255,.42)" stroke-width="12" stroke-dasharray="74 40 120 50"/>
+      <ellipse rx="86" ry="26" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="9" stroke-dasharray="56 32 92 38"/>
+      <ellipse rx="118" ry="35" fill="url(#galCore)"/>
+      <circle r="11" fill="#ffffff" opacity=".9"/>
+    </g>
+    <g class="gal-mobile" transform="translate(685,672) rotate(16)" filter="url(#galBlur)" opacity=".9">
+      <ellipse rx="138" ry="40" fill="none" stroke="rgba(125,211,252,.38)" stroke-width="13" stroke-dasharray="86 46 138 56"/>
+      <ellipse rx="100" ry="30" fill="none" stroke="rgba(255,255,255,.52)" stroke-width="10" stroke-dasharray="66 38 108 44"/>
+      <ellipse rx="138" ry="40" fill="url(#galCore)"/>
+      <circle r="12" fill="#ffffff" opacity=".9"/>
+    </g>
+  </svg>
+  <div class="sun" aria-hidden="true"></div>
   <svg class="solar" id="solar" viewBox="0 0 1200 640" aria-hidden="true" focusable="false">
     <defs>
       <path id="orbitOuter" d="M 40,320 a 560,185 0 1,0 1120,0 a 560,185 0 1,0 -1120,0"/>
@@ -465,7 +665,7 @@
       </circle>
     </g>
   </svg>
-  <p class="hero-eyebrow"><b>Chicago, IL</b> &middot; AI governance &middot; Data programs</p>
+  <p class="hero-eyebrow"><b>Deep space</b> &middot; Chicago below</p>
   <h1 aria-label="Kishan Kathrotia">
     <span class="line"><span>Kishan</span></span>
     <span class="line"><span>Kathrotia<span class="hero-star" aria-hidden="true"></span></span></span>
@@ -478,7 +678,9 @@
   </div>
 </header>
 
-<section class="statement">
+<section class="statement" id="orbit">
+  <div class="starfield" id="orbitStars" aria-hidden="true"></div>
+  <div class="earth" aria-hidden="true"></div>
   <div class="statement-grid">
     <div class="reveal">
       <h2>Scattered agents in. Governed tools out.</h2>
@@ -493,6 +695,7 @@
 </section>
 
 <main class="work" id="work">
+  <div class="starfield" id="workStars" aria-hidden="true"></div>
   <div class="work-head reveal">
     <h2>Proof of work.</h2>
     <p>Five projects, by category. Tap a card for detail.</p>
@@ -642,6 +845,12 @@
 </main>
 
 <section class="about" id="about">
+  <div class="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <svg class="birds" viewBox="0 0 190 60" aria-hidden="true" focusable="false">
+    <path d="M8 26 Q20 12 34 24 Q48 12 60 26"/>
+    <path d="M78 12 Q87 2 97 11 Q107 2 116 12"/>
+    <path d="M128 38 Q138 27 149 37 Q160 27 170 38"/>
+  </svg>
   <h2 class="reveal">About me.</h2>
   <div class="about-grid">
     <div class="reveal">
@@ -688,6 +897,7 @@
 </section>
 
 <section class="contact" id="contact">
+  <div class="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="contact-grid">
     <h2 class="connect reveal">Let&rsquo;s<br>connect.</h2>
     <ul class="rows">
@@ -711,10 +921,12 @@
   </div>
 </section>
 
-<footer>
+<footer id="ground">
   <div class="foot-name reveal" aria-hidden="true">Kishan<br>Kathrotia.</div>
-  <p class="foot-note">Chicago, looking up.</p>
-  <svg class="skyline" viewBox="0 0 1200 190" role="img" aria-label="Line drawing of the Chicago skyline under a small orbit">
+  <p class="foot-note">Ground level. Chicago, looking up.</p>
+  <svg class="skyline" viewBox="0 0 1200 190" role="img" aria-label="Chicago skyline silhouette at sunrise">
+    <circle class="rise-halo" cx="762" cy="146" r="88"/>
+    <circle class="rise-sun" cx="762" cy="146" r="50"/>
     <circle class="star" cx="90" cy="34" r="3"/>
     <circle class="star" cx="210" cy="18" r="2.4"/>
     <circle class="star" cx="420" cy="28" r="2.6"/>
@@ -748,6 +960,19 @@
     <path class="detail" d="M982 78 V172 M998 78 V172 M1014 78 V172"/>
     <path class="bldg" d="M1030 172 V130 H1096 V172 Z"/>
     <path class="bldg" d="M1096 172 V100 H1158 V172 Z"/>
+    <g aria-hidden="true">
+      <rect class="win" x="312" y="62" width="6" height="8"/><rect class="win" x="338" y="84" width="6" height="8" opacity=".7"/>
+      <rect class="win" x="320" y="112" width="6" height="8" opacity=".85"/><rect class="win" x="346" y="136" width="6" height="8"/>
+      <rect class="win" x="480" y="70" width="6" height="8"/><rect class="win" x="503" y="96" width="6" height="8" opacity=".7"/>
+      <rect class="win" x="486" y="126" width="6" height="8" opacity=".9"/><rect class="win" x="508" y="148" width="6" height="8"/>
+      <rect class="win" x="656" y="76" width="6" height="8" opacity=".85"/><rect class="win" x="676" y="108" width="6" height="8"/>
+      <rect class="win" x="660" y="140" width="6" height="8" opacity=".7"/>
+      <rect class="win" x="838" y="82" width="6" height="8"/><rect class="win" x="862" y="110" width="6" height="8" opacity=".75"/>
+      <rect class="win" x="846" y="140" width="6" height="8" opacity=".9"/>
+      <rect class="win" x="986" y="96" width="6" height="8"/><rect class="win" x="1006" y="124" width="6" height="8" opacity=".8"/>
+      <rect class="win" x="1116" y="118" width="6" height="8" opacity=".85"/><rect class="win" x="232" y="96" width="6" height="8"/>
+      <rect class="win" x="244" y="130" width="6" height="8" opacity=".75"/>
+    </g>
     <line class="ground" x1="0" y1="172" x2="1200" y2="172"/>
   </svg>
   <div class="foot-bar">
@@ -794,12 +1019,12 @@
     });
   }
 
-  // twinkling starfield across the hero, behind the name and orbits
-  var heroStars = document.getElementById("heroStars");
-  if(heroStars){
-    var seed = 42;
+  // twinkling stars, thinning out as the descent reaches the atmosphere
+  function makeStars(id, count, seed, maxOpacity){
+    var field = document.getElementById(id);
+    if(!field) return;
     function rand(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
-    for(var i=0;i<110;i++){
+    for(var i=0;i<count;i++){
       var star = document.createElement("i");
       var big = i % 9 === 0;
       var size = big ? 9 + rand() * 7 : 1.6 + rand() * 2.6;
@@ -808,12 +1033,15 @@
       star.style.top = (rand() * 100).toFixed(2) + "%";
       star.style.width = size.toFixed(1) + "px";
       star.style.height = size.toFixed(1) + "px";
-      star.style.setProperty("--tw-o", (0.18 + rand() * 0.5).toFixed(2));
+      star.style.setProperty("--tw-o", (0.14 + rand() * maxOpacity).toFixed(2));
       star.style.setProperty("--tw-d", (2.4 + rand() * 3.4).toFixed(2) + "s");
       star.style.setProperty("--tw-delay", (rand() * 4).toFixed(2) + "s");
-      heroStars.appendChild(star);
+      field.appendChild(star);
     }
   }
+  makeStars("heroStars", 130, 42, 0.55);
+  makeStars("orbitStars", 55, 777, 0.42);
+  makeStars("workStars", 60, 2026, 0.26);
   if(reducedMotion){
     var solar = document.getElementById("solar");
     if(solar && solar.pauseAnimations) solar.pauseAnimations();
@@ -976,6 +1204,28 @@
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var pct = max > 0 ? Math.min(window.scrollY / max, 1) * 100 : 0;
     if(progressFill) progressFill.style.width = pct + "%";
+    // descent: parallax in the hero, altitude readout on the side
+    if(!reducedMotion){
+      document.documentElement.style.setProperty("--sy", Math.min(yNow, window.innerHeight).toFixed(0));
+    }
+    var altLabel = document.getElementById("altitudeLabel");
+    var altDot = document.getElementById("altitudeDot");
+    if(altDot) altDot.style.top = pct + "%";
+    if(altLabel){
+      var bands = [
+        ["ground", "Ground level"],
+        ["contact", "Chicago sky"],
+        ["about", "Chicago sky"],
+        ["work", "Atmosphere"],
+        ["orbit", "Low orbit"]
+      ];
+      var band = "Deep space";
+      for(var b=0;b<bands.length;b++){
+        var el = document.getElementById(bands[b][0]);
+        if(el && el.getBoundingClientRect().top <= window.innerHeight * 0.45){ band = bands[b][1]; break; }
+      }
+      if(altLabel.textContent !== band) altLabel.textContent = band;
+    }
     var active = "home";
     anchors.forEach(function(a){
       if(a.getBoundingClientRect().top <= window.innerHeight * 0.45) active = a.id;
