@@ -106,37 +106,53 @@
     100%{left:calc(50% - var(--s) / 2);top:calc(50% - var(--s) / 2);transform:scale(.3) rotate(45deg);opacity:0}
   }
 
-  /* hero */
+  /* hero: huge name lockup, twinkling stars, solar-system orbits */
   .hero{
-    min-height:100svh;display:flex;flex-direction:column;justify-content:center;
-    position:relative;padding:130px var(--pad) 110px;overflow:hidden;background:var(--black);
+    min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;position:relative;padding:120px var(--pad) 120px;overflow:hidden;background:var(--black);
   }
-  .hero-name{
-    font-family:var(--mono);font-size:13.5px;font-weight:600;letter-spacing:.14em;
-    text-transform:uppercase;margin:0 0 26px;color:var(--gray);position:relative;z-index:2;
+  .starfield i.dot{border-radius:50%;clip-path:none}
+  .solar{
+    position:absolute;left:50%;top:47%;width:min(1240px,150vw);height:auto;
+    transform:translate(-50%,-50%);z-index:1;pointer-events:none;overflow:visible;
   }
-  .hero-name b{color:var(--white);font-weight:600}
+  .solar .orbit-line{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1.2}
+  .solar .orbit-line.faint{stroke:rgba(255,255,255,.14);stroke-dasharray:3 7}
+  .solar .planet{fill:var(--white)}
+  .solar .planet.gray{fill:#9a9a9a}
+  .solar .planet-ring{fill:none;stroke:rgba(255,255,255,.75);stroke-width:1.4}
+  .solar .sun-glow{fill:rgba(255,255,255,.07)}
+  .hero-eyebrow{
+    font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.22em;
+    text-transform:uppercase;margin:0 0 30px;color:var(--gray);position:relative;z-index:2;
+  }
+  .hero-eyebrow b{color:var(--white);font-weight:600}
   .hero h1{
-    margin:0;position:relative;z-index:2;
-    font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:.92;
-    font-size:clamp(76px,14.5vw,220px);
-    animation:heroIn .8s cubic-bezier(.2,.7,.2,1) 1s both;
+    margin:0;position:relative;z-index:2;text-transform:uppercase;
+    font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:.88;
+    font-size:clamp(58px,13.2vw,198px);
   }
-  @keyframes heroIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+  .hero h1 .line{display:block;overflow:hidden}
+  .hero h1 .line > span{display:block;animation:nameIn .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1 .line:nth-child(2) > span{
+    animation-delay:.14s;color:transparent;
+    -webkit-text-stroke:2px var(--white);
+  }
+  @keyframes nameIn{from{opacity:0;transform:translateY(55%)}to{opacity:1;transform:none}}
   .hero-star{
-    display:inline-block;width:.16em;height:.16em;margin-left:.09em;background:var(--white);
+    display:inline-block;width:.13em;height:.13em;margin-left:.06em;background:var(--white);
     clip-path:polygon(50% 0%,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0% 50%,38% 38%);
-    animation:starTwinkle 3.4s ease-in-out 1.9s infinite;
+    animation:starTwinkle 3.4s ease-in-out 1.2s infinite;vertical-align:baseline;
   }
-  @keyframes starTwinkle{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.22) rotate(16deg)}}
+  @keyframes starTwinkle{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.3) rotate(18deg)}}
   .hero-sub{
-    margin:36px 0 0;font-size:clamp(18px,1.7vw,21px);line-height:1.62;max-width:29em;
+    margin:38px 0 0;font-size:clamp(17px,1.7vw,21px);line-height:1.6;max-width:34em;
     color:var(--gray);position:relative;z-index:2;
   }
   .hero-sub strong{color:var(--white)}
   .hero-foot{
     position:absolute;left:var(--pad);right:var(--pad);bottom:34px;z-index:2;
-    display:flex;gap:clamp(20px,4vw,56px);flex-wrap:wrap;
+    display:flex;gap:clamp(20px,4vw,56px);flex-wrap:wrap;justify-content:center;
     font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.06em;
     text-transform:uppercase;color:var(--gray-2);
     border-top:1px solid var(--line);padding-top:20px;
@@ -366,7 +382,7 @@
     .card:hover .panel{transform:none}
     nav{transition:none}
     .intro{display:none}
-    .hero h1,.hero-star,.starfield i,.dots32 i,.dots8 i,.skyline .star{animation:none}
+    .hero h1 .line > span,.hero-star,.starfield i,.dots32 i,.dots8 i,.skyline .star{animation:none}
   }
 
   @media (max-width:760px){
@@ -374,8 +390,11 @@
     .nav-name{font-size:15px}
     .nav-links{gap:16px}
     .nav-links a{font-size:13.5px}
-    .hero{padding-top:120px}
-    .hero h1{font-size:19vw}
+    .hero{padding:110px 16px 90px}
+    .hero h1{font-size:14.6vw}
+    .hero h1 .line:nth-child(2) > span{-webkit-text-stroke-width:1.4px}
+    .solar{width:190vw;top:44%}
+    .hero-eyebrow{font-size:11px;letter-spacing:.16em}
     .hero-foot{position:static;margin-top:56px}
     .statement-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
     .grid{grid-template-columns:1fr}
@@ -419,9 +438,39 @@
 
 <header class="hero" id="home">
   <div class="starfield" id="heroStars" aria-hidden="true"></div>
-  <p class="hero-name"><b>Kishan Kathrotia</b> &middot; Chicago, IL</p>
-  <h1 aria-label="I close gaps.">I close<br>gaps<span class="hero-star" aria-hidden="true"></span></h1>
-  <p class="hero-sub"><strong>AI governance and data program manager.</strong> Founder of Gapless, a free iOS app that helps people reach their next role.</p>
+  <svg class="solar" id="solar" viewBox="0 0 1200 640" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="orbitOuter" d="M 40,320 a 560,185 0 1,0 1120,0 a 560,185 0 1,0 -1120,0"/>
+      <path id="orbitMid" d="M 170,320 a 430,140 0 1,0 860,0 a 430,140 0 1,0 -860,0"/>
+      <path id="orbitInner" d="M 300,320 a 300,96 0 1,0 600,0 a 300,96 0 1,0 -600,0"/>
+    </defs>
+    <g transform="rotate(-11 600 320)">
+      <circle class="sun-glow" cx="600" cy="320" r="150"/>
+      <use href="#orbitOuter" class="orbit-line faint"/>
+      <use href="#orbitMid" class="orbit-line"/>
+      <use href="#orbitInner" class="orbit-line faint"/>
+      <circle class="planet gray" r="5">
+        <animateMotion dur="16s" repeatCount="indefinite"><mpath href="#orbitInner"/></animateMotion>
+      </circle>
+      <circle class="planet" r="7">
+        <animateMotion dur="27s" begin="-9s" repeatCount="indefinite"><mpath href="#orbitMid"/></animateMotion>
+      </circle>
+      <g>
+        <ellipse class="planet-ring" cx="0" cy="0" rx="21" ry="6" transform="rotate(-18)"/>
+        <circle class="planet" r="9"/>
+        <animateMotion dur="44s" begin="-30s" repeatCount="indefinite"><mpath href="#orbitOuter"/></animateMotion>
+      </g>
+      <circle class="planet gray" r="4">
+        <animateMotion dur="44s" begin="-12s" repeatCount="indefinite"><mpath href="#orbitOuter"/></animateMotion>
+      </circle>
+    </g>
+  </svg>
+  <p class="hero-eyebrow"><b>Chicago, IL</b> &middot; AI governance &middot; Data programs</p>
+  <h1 aria-label="Kishan Kathrotia">
+    <span class="line"><span>Kishan</span></span>
+    <span class="line"><span>Kathrotia<span class="hero-star" aria-hidden="true"></span></span></span>
+  </h1>
+  <p class="hero-sub"><strong>I close gaps.</strong> AI governance and data program manager. Founder of Gapless, a free iOS app that helps people reach their next role.</p>
   <div class="hero-foot">
     <span><b>32 &rarr; 8</b> agents governed</span>
     <span><b>6M</b> people reached</span>
@@ -446,7 +495,7 @@
 <main class="work" id="work">
   <div class="work-head reveal">
     <h2>Proof of work.</h2>
-    <p>Five projects. Tap a card for detail.</p>
+    <p>Five projects, by category. Tap a card for detail.</p>
   </div>
 
   <div class="grid">
@@ -499,11 +548,12 @@
         </div>
       </div>
       <h3>Gapless: iOS Skill-Gap App</h3>
-      <p class="kind">Founder and Technical Architect &middot; SwiftUI, Supabase</p>
-      <p class="desc">A SQL role inventory answers first. An LLM steps in only for roles not in it, and the server resolves verified links, so output stays grounded. Now in TestFlight soft launch.</p>
+      <p class="kind">Product &middot; Founder and Technical Architect &middot; SwiftUI, Supabase</p>
+      <p class="desc">Free iOS app: current role in, skill gaps, free learning and live jobs out. Now in TestFlight.</p>
       <button class="more-btn" type="button" aria-expanded="false">More detail</button>
       <a class="ext gapless-link" href="https://testflight.apple.com/join/cU9TYpEq" target="_blank" rel="noopener">Try it on TestFlight &#8599;</a>
       <ul class="details">
+        <li>A SQL role inventory answers first. An LLM steps in only for roles not in it, and the server resolves verified links, so output stays grounded.</li>
         <li>Row-level security, per-user rate limits, server-side API keys.</li>
         <li>15 beta testers. Free for users, including students and career changers.</li>
       </ul>
@@ -519,10 +569,11 @@
         </div>
       </div>
       <h3>Agentic AI Governance</h3>
-      <p class="kind">WTW &middot; Copilot Studio</p>
-      <p class="desc">Consolidated, retired or replaced 32 ad hoc agents into 8 governed ones serving 1,000+ employees. I also co-authored the company AI governance guidance.</p>
+      <p class="kind">AI Governance &middot; WTW &middot; Copilot Studio</p>
+      <p class="desc">32 ad hoc agents consolidated into 8 governed ones for 1,000+ employees.</p>
       <button class="more-btn" type="button" aria-expanded="false">More detail</button>
       <ul class="details">
+        <li>Consolidated, retired or replaced ad hoc agents, and co-authored the company AI governance guidance.</li>
         <li>Before: high upkeep, cost and latency. After: one governed base.</li>
         <li>10%+ team AI adoption lift in month one. The support agent is now part of onboarding.</li>
         <li>Lead 6 reports across the US, Canada, the Philippines and India, aligned to C-suite OKRs.</li>
@@ -539,8 +590,8 @@
         <div><span class="big">6M</span><span class="cap">people impacted</span></div>
       </div>
       <h3>HSQ1 Tool Product Launch</h3>
-      <p class="kind">Kyruus Health &middot; Healthcare transparency</p>
-      <p class="desc">A federally mandated cost transparency tool, delivered on a strict government timeline with 15+ carriers integrated.</p>
+      <p class="kind">Product Launch &middot; Kyruus Health</p>
+      <p class="desc">Federally mandated transparency tool for 6M people, 15+ carriers, on deadline.</p>
       <button class="more-btn" type="button" aria-expanded="false">More detail</button>
       <ul class="details">
         <li>Brought back after rollout to help run a $5M SaaS portfolio.</li>
@@ -558,8 +609,8 @@
         <div><span class="big">750K+</span><span class="cap">people yearly</span></div>
       </div>
       <h3>BenefitConnect Transformation</h3>
-      <p class="kind">WTW &middot; Benefits platform</p>
-      <p class="desc">Health enrollment and pension data, integrated across employers, carriers and financial institutions for 750K to 1M people a year.</p>
+      <p class="kind">Data Platform &middot; WTW</p>
+      <p class="desc">Enrollment and pension data integrated for 750K to 1M people a year.</p>
       <button class="more-btn" type="button" aria-expanded="false">More detail</button>
       <ul class="details">
         <li>140+ enhancements. 7 vendors and carriers across 9 clients.</li>
@@ -577,8 +628,8 @@
         <div><span class="big">45+</span><span class="cap">project managers led</span></div>
       </div>
       <h3>Azure DevOps Migration</h3>
-      <p class="kind">WTW &middot; Delivery tooling</p>
-      <p class="desc">Led the move from home-grown tickets to Azure DevOps Boards in 3 months. I trained the team and wrote the guides.</p>
+      <p class="kind">Delivery &middot; WTW</p>
+      <p class="desc">45+ PMs moved to Azure DevOps Boards in 3 months, trained and documented.</p>
       <button class="more-btn" type="button" aria-expanded="false">More detail</button>
       <ul class="details">
         <li>2 Confluence guides, still the team reference.</li>
@@ -743,20 +794,29 @@
     });
   }
 
-  // a few stars in the open space right of the headline
+  // twinkling starfield across the hero, behind the name and orbits
   var heroStars = document.getElementById("heroStars");
   if(heroStars){
-    [[91,9,12],[96,20,8],[94,44,9],[90,68,11],[96,84,8]].forEach(function(s, i){
+    var seed = 42;
+    function rand(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    for(var i=0;i<110;i++){
       var star = document.createElement("i");
-      star.style.left = s[0] + "%";
-      star.style.top = s[1] + "%";
-      star.style.width = s[2] + "px";
-      star.style.height = s[2] + "px";
-      star.style.setProperty("--tw-o", (0.3 + (i % 4) * 0.13).toFixed(2));
-      star.style.setProperty("--tw-d", (2.6 + (i % 5) * 0.55).toFixed(2) + "s");
-      star.style.setProperty("--tw-delay", ((i % 7) * 0.45).toFixed(2) + "s");
+      var big = i % 9 === 0;
+      var size = big ? 9 + rand() * 7 : 1.6 + rand() * 2.6;
+      if(!big) star.className = "dot";
+      star.style.left = (rand() * 100).toFixed(2) + "%";
+      star.style.top = (rand() * 100).toFixed(2) + "%";
+      star.style.width = size.toFixed(1) + "px";
+      star.style.height = size.toFixed(1) + "px";
+      star.style.setProperty("--tw-o", (0.18 + rand() * 0.5).toFixed(2));
+      star.style.setProperty("--tw-d", (2.4 + rand() * 3.4).toFixed(2) + "s");
+      star.style.setProperty("--tw-delay", (rand() * 4).toFixed(2) + "s");
       heroStars.appendChild(star);
-    });
+    }
+  }
+  if(reducedMotion){
+    var solar = document.getElementById("solar");
+    if(solar && solar.pauseAnimations) solar.pauseAnimations();
   }
 
   // Gapless phone: screens flip Skills -> Jobs -> Resume, percent fills on Skills
